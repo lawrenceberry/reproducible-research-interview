@@ -122,6 +122,24 @@
   \textbf{Audience:} researchers using quantitative methods
 \end{frame}
 
+\begin{frame}{The running project: one repo, built up over six sessions}
+  \framesubtitle{Every workshop extends the \emph{same} cloneable project}
+  \begin{itemize}
+    \item Students \textbf{fork and clone a single GitHub repo} on day one and
+      keep extending it through all six sessions --- they leave with one
+      coherent, reproducible project rather than six disconnected exercises.
+    \item The project is the \textbf{bare bones of a research pipeline}
+      \emph{(exact domain TBD)}: raw data $\rightarrow$ a model fit
+      $\rightarrow$ a parameter estimate with uncertainty $\rightarrow$ a
+      publication-quality figure.
+    \item Deliberately chosen to \textbf{resonate across disciplines} ---
+      physical and biological sciences, engineering, and quantitative social
+      science all fit a model to noisy data and report a number with an error bar.
+    \item Each session adds one layer: tests, version control, CI, and finally
+      a one-click reproducible paper.
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{High-level overview}
   \begin{enumerate}
     \item The blessings and pitfalls of AI-assisted research.
@@ -139,212 +157,138 @@
 
 \subsection{Session 1: Blessings and pitfalls of AI-assisted research}
 
-\begin{frame}{Session 1 --- Intro (20 min)}
-  \framesubtitle{Framing the problem the rest of the course will solve}
+\begin{frame}{Session 1 --- Blessings and pitfalls of AI-assisted research}
+  \small
+  \textbf{Intro (20 min):} framing the problem the course will solve.
   \begin{itemize}
-    \item What an LLM actually is, in one slide: a next-token predictor
-      wrapped in an agent loop that can read files, run shell commands, and
-      edit code on your machine.
-    \item The landscape of research AI tools: chat interfaces (ChatGPT,
-      Claude.ai), in-editor assistants (Copilot, Cursor), and agentic CLI
-      tools (Claude Code, Codex CLI, Gemini CLI).
-    \item Where AI \textbf{genuinely accelerates} research: boilerplate,
-      plotting, refactoring, docstrings, translating languages, explaining
-      code, summarising papers.
-    \item Where AI \textbf{quietly costs} you time or credibility: silently
-      rewriting working code, fabricating citations, ``fixing'' tests by
-      deleting them, plausible-but-wrong results, debugging code you never read.
-    \item \textbf{Thesis:} the same practices that let 200 people share a
-      codebase are exactly what you need to safely delegate to an AI.
+    \item An LLM in one slide: a next-token predictor wrapped in an agent loop
+      that can read files, run shell commands, and edit code on your machine.
+    \item The tool landscape: chat (ChatGPT, Claude.ai), in-editor (Copilot,
+      Cursor), agentic CLIs (Claude Code, Codex CLI, Gemini CLI).
+    \item Where AI \textbf{helps} (boilerplate, plotting, refactoring,
+      explaining code) vs.\ \textbf{quietly costs} you (rewriting working code,
+      fabricating citations, deleting failing tests, plausible-but-wrong results).
+    \item \textbf{Thesis:} the practices that let 200 people share a codebase
+      are what you need to safely delegate to an AI.
   \end{itemize}
-\end{frame}
-
-\begin{frame}{Session 1 --- Workshop (40 min)}
-  \framesubtitle{A deliberately cautionary tale}
-  \begin{itemize}
-    \item Students clone the course repo and open a small,
-      broken-on-purpose data analysis project.
-    \item They fix it using \emph{only} a chat LLM, copy-pasting code back and
-      forth --- no git, no tests.
-    \item Halfway through they are asked to add a feature; most will break the
-      original analysis without noticing.
-    \item Group debrief: what would have caught each mistake? This motivates
-      every subsequent session.
-  \end{itemize}
+  \textbf{Workshop (40 min) --- a cautionary tale.} Clone the project repo and
+  ``improve'' it using \emph{only} a chat LLM --- no git, no tests. Add a
+  feature and discover you have silently broken the original analysis. Debrief:
+  what would have caught each mistake? This motivates every later session.
 \end{frame}
 
 \subsection{Session 2: An intro to Linux/UNIX}
 
-\begin{frame}{Session 2 --- Intro (20 min)}
-  \framesubtitle{Demystifying the terminal so AI commands are never opaque}
+\begin{frame}{Session 2 --- An intro to Linux/UNIX}
+  \small
+  \textbf{Intro (20 min):} demystify the terminal so AI commands are never opaque.
   \begin{itemize}
-    \item Why the shell matters now more than ever: agentic AI acts through
-      the shell, so reviewing a command is the new ``reading a pull request''.
+    \item Reviewing a proposed command is the new ``reading a pull request''.
     \item The filesystem as a tree: absolute vs relative paths,
-      \texttt{\textasciitilde}, \texttt{.}, \texttt{..}, the working directory.
-    \item Essential verbs: \texttt{ls}, \texttt{cd}, \texttt{cp}, \texttt{mv},
-      \texttt{rm}, \texttt{mkdir}, \texttt{cat}, \texttt{less}, \texttt{grep},
-      \texttt{find}.
-    \item Pipes and redirection (\texttt{|}, \texttt{>}, \texttt{>>},
-      \texttt{<}): the UNIX philosophy of small composable tools.
-    \item Permissions and ownership, and why \texttt{sudo} deserves suspicion.
-    \item Environments and isolation: \texttt{PATH}, environment variables,
-      and why virtual environments (\texttt{venv}, \texttt{conda}) exist.
+      \texttt{\textasciitilde}, \texttt{.}, \texttt{..}; essential verbs
+      (\texttt{ls}, \texttt{cd}, \texttt{cp}, \texttt{mv}, \texttt{rm},
+      \texttt{grep}, \texttt{find}).
+    \item Pipes and redirection (\texttt{|}, \texttt{>}); permissions and why
+      \texttt{sudo} deserves suspicion; \texttt{PATH} and virtual environments
+      (\texttt{venv}, \texttt{conda}).
     \item Dangerous commands to never run unread: \texttt{rm -rf},
-      \texttt{chmod -R}, \texttt{curl \ldots | bash}, force-push, anything
-      touching \texttt{\textasciitilde/.ssh} or \texttt{.env}.
+      \texttt{chmod -R}, \texttt{curl \ldots | bash}, force-push,
+      \texttt{\textasciitilde/.ssh}, \texttt{.env}.
   \end{itemize}
-\end{frame}
-
-\begin{frame}{Session 2 --- Workshop (40 min)}
-  \framesubtitle{A guided shell scavenger hunt}
-  \begin{itemize}
-    \item Navigate the course repo entirely from the terminal; find files
-      matching a pattern with \texttt{grep -r} and \texttt{find}.
-    \item Set up a Python virtual environment and install the project's
-      dependencies.
-    \item Run an LLM CLI tool against the repo and inspect each proposed
-      command before approving it --- the habit of reading before executing.
-  \end{itemize}
+  \textbf{Workshop (40 min) --- a shell scavenger hunt.} Navigate the project
+  repo entirely from the terminal; set up a virtual environment and install the
+  project's dependencies; run an LLM CLI against the project, inspecting each
+  proposed command before approving it.
 \end{frame}
 
 \subsection{Session 3: Test-driven development with pytest}
 
-\begin{frame}{Session 3 --- Intro (20 min)}
-  \framesubtitle{Tests as executable specifications}
+\begin{frame}{Session 3 --- Test-driven development with pytest}
+  \small
+  \textbf{Intro (20 min):} tests as executable specifications.
   \begin{itemize}
-    \item What a test is: a small program that calls your code with known
-      inputs and asserts the output. Nothing more.
-    \item The TDD loop --- \emph{red, green, refactor} --- and why writing the
-      test first pays off when an AI does the implementation.
-    \item Anatomy of a \texttt{pytest} test: discovery, \texttt{assert},
-      fixtures, parametrisation, and \texttt{pytest.approx} for floating-point
-      comparisons (essential for scientific code).
-    \item Unit vs integration vs regression tests, with research examples: a
-      likelihood function, a pipeline on tiny synthetic data, a published
-      figure's summary statistics.
-    \item \textbf{The AI angle:} a passing test suite is the contract you hand
-      an AI. ``Make this test pass without changing the test'' is far safer
-      than ``fix this code''.
-    \item Anti-patterns: tests that assert nothing, tests the AI quietly
-      weakened, tests that only pass because of a fixed random seed.
+    \item A test is a small program that calls your code with known inputs and
+      asserts the output --- nothing more.
+    \item The TDD loop (\emph{red, green, refactor}); pytest anatomy:
+      discovery, \texttt{assert}, fixtures, parametrisation, and
+      \texttt{pytest.approx} for floating-point (essential for science).
+    \item Unit vs integration vs regression tests.
+    \item \textbf{AI angle:} a passing test suite is the contract you hand an
+      AI --- ``make this test pass without changing the test'' beats ``fix this
+      code''. Anti-patterns: tests that assert nothing or were quietly weakened.
   \end{itemize}
-\end{frame}
-
-\begin{frame}{Session 3 --- Workshop (40 min)}
-  \framesubtitle{TDD on a small research function}
-  \begin{itemize}
-    \item Students get a specification for a function (e.g.\ a binned power
-      spectrum or a confidence interval) and write the tests \emph{first}.
-    \item They ask an AI to implement the function against the tests,
-      iterating until green.
-    \item \textbf{Stretch goal:} write a regression test that locks in a known
-      result from a previous broken project, then ask the AI to refactor ---
-      confirming the test catches a deliberately introduced bug.
-  \end{itemize}
+  \textbf{Workshop (40 min) --- TDD on the project.} Write tests \emph{first}
+  for the project's core function (the model fit / parameter estimate); have an
+  AI implement against them until green; add a regression test that pins the
+  project's published figure statistics, then confirm it catches an injected bug.
 \end{frame}
 
 \subsection{Session 4: Version control with git and GitHub}
 
-\begin{frame}{Session 4 --- Intro (20 min)}
-  \framesubtitle{git as a time machine and a safety net}
+\begin{frame}{Session 4 --- Version control with git and GitHub}
+  \small
+  \textbf{Intro (20 min):} git as a time machine and a safety net.
   \begin{itemize}
     \item The mental model: commits as snapshots, branches as pointers,
-      \texttt{HEAD} as ``where I am now''. Avoid memorising commands without
-      the model.
-    \item Core workflow: \texttt{status}, \texttt{diff}, \texttt{add},
-      \texttt{commit}, \texttt{log}, \texttt{checkout}/\texttt{switch}.
-    \item Branching and merging: feature branches, merge vs rebase, and
-      resolving a conflict without panicking.
-    \item Remotes and GitHub: \texttt{clone}, \texttt{push}, \texttt{pull},
-      \texttt{fetch}, and what a pull request actually is.
-    \item \textbf{Reading a diff:} the most undervalued skill when working
-      with an AI. Every AI edit should be reviewed as a diff before committing.
-    \item \texttt{.gitignore}: large data, credentials, notebook outputs,
-      virtualenvs.
-    \item Recovery: \texttt{git reflog}, \texttt{git restore}, and why
-      ``\texttt{rm -rf} and re-clone'' is almost never necessary.
+      \texttt{HEAD} as ``where I am now''.
+    \item Core workflow (\texttt{status}, \texttt{diff}, \texttt{add},
+      \texttt{commit}, \texttt{log}, \texttt{switch}); branching, merge vs
+      rebase, resolving a conflict; remotes, GitHub, and what a PR really is.
+    \item \textbf{Reading a diff} --- the most undervalued AI-collaboration
+      skill: review every AI edit as a diff before committing.
+    \item \texttt{.gitignore} (data, credentials, outputs); recovery with
+      \texttt{git reflog} and \texttt{git restore}.
   \end{itemize}
-\end{frame}
-
-\begin{frame}{Session 4 --- Workshop (40 min)}
-  \framesubtitle{Collaborate with an AI through git}
-  \begin{itemize}
-    \item Initialise a branch, ask the AI to implement a feature, and review
-      its commits diff-by-diff before merging.
-    \item Deliberately accept a bad AI change, then use \texttt{git revert} and
-      \texttt{git reflog} to recover.
-    \item Pair up: open a PR against a partner's fork, review their
-      AI-generated changes, and leave comments.
-  \end{itemize}
+  \textbf{Workshop (40 min) --- collaborate with an AI through git.} Branch the
+  project, have the AI implement a feature, and review its commits diff-by-diff;
+  accept a bad change on purpose, then \texttt{revert}/\texttt{reflog} to
+  recover; open a PR against a partner's fork of the project and review it.
 \end{frame}
 
 \subsection{Session 5: Continuous integration with GitHub Actions}
 
-\begin{frame}{Session 5 --- Intro (20 min)}
-  \framesubtitle{Automating the boring guarantees}
+\begin{frame}{Session 5 --- Continuous integration with GitHub Actions}
+  \small
+  \textbf{Intro (20 min):} automating the boring guarantees.
   \begin{itemize}
-    \item What CI is, plainly: a server that re-runs your tests on every push,
-      on a clean machine, so ``works on my laptop'' stops being evidence.
-    \item Why this matters for reproducibility: a green CI badge is a
-      continuously-renewed promise that a stranger can reproduce your results.
-    \item Anatomy of a GitHub Actions workflow: triggers (\texttt{on:}), jobs,
-      steps, runners, and the matrix strategy across Python versions.
-    \item Pinning dependencies: \texttt{requirements.txt},
-      \texttt{pyproject.toml}, lockfiles --- ``it worked last year'' usually
-      means an unpinned dependency drifted.
-    \item Beyond tests: linting (\texttt{ruff}), formatting (\texttt{black}),
-      type checks (\texttt{mypy}) as cheap automated reviewers --- great for
-      catching AI code that is clever but inconsistent.
-    \item Caching, secrets, and a note on cost/runtime budgets for heavy
-      research workflows.
+    \item CI is a server that re-runs your tests on every push, on a clean
+      machine --- so ``works on my laptop'' stops being evidence.
+    \item A green CI badge is a continuously-renewed promise that a stranger
+      can reproduce your results.
+    \item Workflow anatomy: triggers (\texttt{on:}), jobs, steps, runners, the
+      matrix across Python versions; pinning dependencies and lockfiles.
+    \item Beyond tests: \texttt{ruff}, \texttt{black}, \texttt{mypy} as cheap
+      automated reviewers for AI-generated code; caching, secrets, cost budgets.
   \end{itemize}
-\end{frame}
-
-\begin{frame}{Session 5 --- Workshop (40 min)}
-  \framesubtitle{Wire up CI for the project so far}
-  \begin{itemize}
-    \item Add a \texttt{.github/workflows/tests.yml} that installs
-      dependencies and runs \texttt{pytest} on push and pull request.
-    \item Deliberately push a breaking change, watch CI go red, and fix it.
-    \item Add a status badge to the README, and configure branch protection so
-      the main branch cannot be merged into while CI is failing.
-  \end{itemize}
+  \textbf{Workshop (40 min) --- wire up CI for the project.} Add a
+  \texttt{.github/workflows/tests.yml} that installs dependencies and runs
+  \texttt{pytest} on push and PR; push a breaking change, watch CI go red, and
+  fix it; add a status badge and branch protection so \texttt{main} can't merge
+  while CI fails.
 \end{frame}
 
 \subsection{Session 6: Bringing it together with showyourwork}
 
-\begin{frame}{Session 6 --- Intro (20 min)}
-  \framesubtitle{From ``my code runs'' to ``my paper rebuilds''}
+\begin{frame}{Session 6 --- Bringing it together with \texttt{showyourwork}}
+  \small
+  \textbf{Intro (20 min):} from ``my code runs'' to ``my paper rebuilds''.
   \begin{itemize}
     \item The reproducibility gap: even a well-tested codebase rarely rebuilds
-      the exact figures and numbers of a paper without manual steps.
-      \texttt{showyourwork} closes that gap.
-    \item What it is: a Snakemake-based template tying together a LaTeX
-      manuscript, the scripts that generate each figure, the data they depend
-      on, and a CI workflow that rebuilds the entire PDF from scratch.
-    \item The dependency graph as the central abstraction: every figure
-      declares its inputs, and the build rebuilds only what changed.
-    \item Data handling: Zenodo integration for large datasets, and the
-      difference between code (in git) and data (referenced by DOI).
-    \item \textbf{The payoff:} a reviewer --- or your future self --- can click
-      one link and rebuild the paper, every figure traceable to the exact
-      script and data version.
+      a paper's exact figures without manual steps. \texttt{showyourwork}
+      closes it.
+    \item A Snakemake-based template tying together a LaTeX manuscript, the
+      scripts generating each figure, the data they depend on, and a CI
+      workflow that rebuilds the whole PDF from scratch.
+    \item The dependency graph is the central abstraction; Zenodo/DOI handles
+      large data (code in git, data by DOI).
+    \item \textbf{Payoff:} a reviewer --- or your future self --- clicks one
+      link and rebuilds the paper, every figure traceable to its exact script
+      and data version.
   \end{itemize}
-\end{frame}
-
-\begin{frame}{Session 6 --- Workshop (40 min)}
-  \framesubtitle{Publish a reproducible mini-paper}
-  \begin{itemize}
-    \item Start from the \texttt{showyourwork} cookiecutter; port the analysis
-      built across previous sessions into a figure script.
-    \item Write a short LaTeX manuscript that includes the generated figure.
-    \item Push to GitHub and watch CI rebuild the PDF end-to-end from raw
-      inputs.
-    \item Closing discussion: how the same workflow scales from a workshop to
-      a real publication, and how every AI-proposed change is now
-      automatically verified against the published artefact.
-  \end{itemize}
+  \textbf{Workshop (40 min) --- publish the project as a reproducible paper.}
+  Port the project into a \texttt{showyourwork} template so its figure is
+  generated by a tracked script; write a short LaTeX manuscript including that
+  figure; push and watch CI rebuild the PDF end-to-end from raw inputs.
 \end{frame}
 
 % ======================================================================
@@ -359,10 +303,10 @@
       \begin{itemize}
         \item 20-minute intro to a topic and its key terminology (the greatest
           barrier to self-study is often unfamiliarity with a word or concept).
-        \item 40-minute guided coding workshop.
+        \item 40-minute guided coding workshop extending the running project.
       \end{itemize}
-    \item Students fork a GitHub repo with instructions, boilerplate, slides,
-      extra learning material, and links to relevant sources.
+    \item Students fork \textbf{one GitHub repo} containing the project,
+      instructions, boilerplate, slides, extra material, and links.
     \item Content focuses on Python, but git, pytest, and CI/CD concepts apply
       regardless of language.
   \end{itemize}
