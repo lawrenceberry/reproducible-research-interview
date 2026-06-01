@@ -171,3 +171,25 @@ Delivery format: in person with laptops, though content can also be recorded for
 ## Demonstration
 
 *A short demonstration of how you teach.*
+
+I'll do a short live demo on **this presentation's own repository**, walking through the full reproducible workflow: propose a change to the slides, open a pull request, let CI/CD confirm the LaTeX still compiles, then merge. The point is that the very slides we're looking at are version-controlled and automatically build-checked — the principles are not abstract, they're already running in front of the audience.
+
+### Talking points
+
+* **What is version control / git?**
+  * Git records *snapshots* (commits) of your files over time, so you can see what changed, when, and why — and roll back if needed. Think of it as a time machine and a safety net for your work.
+  * A **repository** ("repo") is the project folder git is tracking, together with its full history. **GitHub** is a website that hosts repos so people (and machines) can share and collaborate on them.
+  * A **branch** is a parallel copy of the project where you can make changes without affecting the main version until you're ready.
+
+* **What is a pull request (PR)?**
+  * A PR is a *proposal* to merge the changes on one branch into another (usually `main`/`master`). It's the unit of collaboration on GitHub.
+  * It shows a **diff** — exactly which lines were added or removed — so a human (or you, reviewing an AI's work) can read and approve the change before it lands.
+  * PRs are where review, discussion, and automated checks all come together before anything is merged.
+
+* **What is CI/CD and how does it work?**
+  * **CI = Continuous Integration:** every time you push a change or open a PR, a server automatically runs your checks (here: "does the LaTeX compile?") on a fresh, clean machine — so "it works on my laptop" is no longer good enough.
+  * **CD = Continuous Delivery/Deployment:** the same automation can also publish the result — here, the freshly built PDF.
+  * In this repo it's implemented with **GitHub Actions**: a small YAML workflow file says *when* to run (on every PR) and *what* to do (install LaTeX, run `latexmk` on `presentation.tex`). A green tick means it built; a red cross means it didn't.
+  * **Branch protection** ties it together: the PR *cannot be merged* unless the build passes — so a broken presentation can never reach the main branch.
+
+* **Why this matters (tie back to the course):** this is exactly how you safely delegate work to a collaborator — including an AI. Every proposed change is reviewed as a diff and automatically verified before it's accepted, so mistakes are caught before they reach your published results.

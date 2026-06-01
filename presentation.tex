@@ -329,6 +329,28 @@
   figure; push and watch CI rebuild the PDF end-to-end from raw inputs.
 \end{frame}
 
+% ======================================================================
+\section{Live demonstration}
+
+\begin{frame}{Live demo: these very slides}
+  \framesubtitle{The whole workflow, in miniature, on the repo behind this talk}
+  This presentation lives in a GitHub repo that already uses every principle
+  from the course. Let's watch the loop run end-to-end:
+  \begin{enumerate}
+    \item \textbf{Propose a change.} Edit \texttt{presentation.tex} (e.g.\ add
+      a bullet to this slide) on a new \textbf{git branch}.
+    \item \textbf{Open a pull request.} Push the branch and open a
+      \textbf{PR} on GitHub --- a reviewable proposal to change the slides.
+    \item \textbf{Let CI/CD check it.} A \textbf{GitHub Actions} workflow
+      automatically compiles the LaTeX on a clean machine. If it doesn't
+      build, the check goes red and \textbf{branch protection blocks the merge}.
+    \item \textbf{Review and merge.} Read the diff, confirm the green check,
+      and merge --- the slides are now guaranteed to compile.
+  \end{enumerate}
+  \textbf{Takeaway:} the same safety net scales from a 20-slide deck to a
+  200-person codebase --- and to safely collaborating with an AI.
+\end{frame}
+
 \begin{frame}
   \begin{center}
     \Large Thank you --- questions welcome.
