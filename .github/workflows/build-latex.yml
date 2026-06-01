@@ -1,0 +1,37 @@
+name: Build LaTeX presentation
+
+on:
+  pull_request:
+    paths:
+      - "**.tex"
+      - ".github/workflows/build-latex.yml"
+  # Allow manual runs and runs on the default branch too
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compile presentation.tex
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX document
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: presentation.tex
+          latexmk_use_xelatex: false
+          # Fail the job on any LaTeX error rather than producing a broken PDF
+          latexmk_shell_escape: false
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+
+      - name: Upload compiled PDF
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: presentation
+          path: presentation.pdf
+          if-no-files-found: error
